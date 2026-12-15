@@ -1,6 +1,6 @@
 import {chromium} from '../../desktop-app/node_modules/playwright/index.mjs';
 import assert from 'node:assert/strict';
-import { liveCheckout } from './creem-store.mjs';
+import { liveCheckout, ordersUrl, windowsInstaller } from './creem-store.mjs';
 const checkout = liveCheckout(process.env.AISLAND_CREEM_LIVE_CHECKOUT);
 const base = process.env.SITE_URL || 'http://127.0.0.1:4173/agent-island/';
 const browser = await chromium.launch({channel:'chrome'});
@@ -9,7 +9,15 @@ try {
   const page = await browser.newPage({viewport:{width:1440,height:960}});
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(base,{waitUntil:'networkidle'});
-  assert.equal(await page.locator('.interactive-hover-button').count(),checkout ? 3 : 4);
+  const actions=page.locator('a.interactive-hover-button');
+  if (checkout) {
+    const installer=windowsInstaller(process.env.AISLAND_WINDOWS_STORE_ID)?.replaceAll('&amp;', '&');
+    const expected=installer ? [checkout, installer, checkout, installer, ordersUrl] : [checkout, ordersUrl, checkout, ordersUrl];
+    assert.deepEqual(await actions.evaluateAll(links=>links.map(a=>a.href)),expected,
+      'Both the hero and download area must point to the original product and the correct download channel');
+  } else {
+    assert.equal(await actions.count(),4);
+  }
   assert.equal(await page.locator('.product-card').count(),3);
   assert.equal(await page.locator('.product-zoom,.brand-band-toggle,.converge-all').count(),0);
   const stream=page.locator('#brand-stream');
