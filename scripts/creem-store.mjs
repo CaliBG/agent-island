@@ -47,7 +47,7 @@ export async function buildStorefront(directory, checkout, storeId = '') {
     macInstall: `Sign in to <a href="${ordersUrl}">your Creem orders</a> with your checkout email. Download the Apple silicon Mac installer, open it and move AISLAND to Applications.`,
     windowsInstall: `From <a href="${ordersUrl}">your Creem order</a>, download the Windows x64 installer and follow the prompts.`,
     verify: 'The Mac installer is Developer ID signed and notarized by Apple. The Windows x64 installer is unsigned and may trigger a SmartScreen warning. On first launch, connect to the internet and activate with your purchase email and the code sent to it. After activation, you can use AISLAND offline on this computer. A fresh installation can be activated again using the same purchase.',
-    androidInstall: `Download the Android 0.2.17 APK from <a href="${ordersUrl}">your Creem order</a> using your purchase email.`,
+    androidInstall: `Download the Android 0.2.18 APK from <a href="${ordersUrl}">your Creem order</a> using your purchase email.`,
     docsFooter: `AISLAND · <a href="../">Back to website</a> · <a href="../pricing/#contact">Contact support</a> · <a href="${ordersUrl}">My downloads</a>`,
   };
   if (installer && checkout) {
