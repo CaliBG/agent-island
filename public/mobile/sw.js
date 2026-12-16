@@ -1,10 +1,11 @@
-const CACHE='aisland-mobile-v20';
+const CACHE='aisland-mobile-v21';
 // The first page load happens before the worker controls the page.
 // The web build fills this list with the exact JS and CSS filenames.
-const BUILD_ASSETS = ["./assets/index-BR_nCB5T.js","./assets/index-CpRykLlN.css","./assets/jsQR-DrThEjJ_.js","./assets/web-BHQmosoS.js","./assets/web-ByFYgIVI.js"];
+const BUILD_ASSETS = ["./assets/index-BkWOpaMF.css","./assets/index-D1xBLeGf.js","./assets/jsQR-D_z6JZcX.js","./assets/web-DHZaGnWa.js","./assets/web-EyasNXpK.js"];
 const EXAMPLE_ICONS = ['./agents/codex.png','./agents/dark/codex.png','./agents/workbuddy.png'];
 
-const STATIC_URLS = new Set([...BUILD_ASSETS,...EXAMPLE_ICONS].map(path=>new URL(path,self.registration.scope).href));
+// CSS mask requests for the wordmark can carry a different Origin than precaching.
+const STATIC_URLS = new Set([...BUILD_ASSETS,...EXAMPLE_ICONS,'./wordmark.svg'].map(path=>new URL(path,self.registration.scope).href));
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

@@ -7,4 +7,4 @@ d2094e6a28ce8d628f75469668975e3b49ffac7e198883eb0fb1f4aa8fb5e0c5  Agent-Island-S
 b986ce8eee1344f285369b2b7deff7a4322138fc5ad9bf9e92bd7699475ebcd0  AISLAND-Mobile-0.2.13-android.apk
 
 # iOS version check only. SHA-256 of the submitted build. Install from https://apps.apple.com/app/id6837668505
-f9f9a4e6626dee9424b504bdd4a0cb13d4b7b6ce0ef371af6c41593fb66764ca  AISLAND-Mobile-0.2.18-iphone.ipa
+54b2684eff66f3960d2cd05f9746022a04c904210637ec12258486b3dcff9b2d  AISLAND-Mobile-0.2.19-iphone.ipa
