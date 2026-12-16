@@ -5,6 +5,16 @@
   const enlarged = dialog?.querySelector('.pairing-wave');
   if (!hero || !preview || !enlarged) return;
 
+  // CSS backgrounds can otherwise arrive after the entrance has already ended.
+  const mac = hero.querySelector('.hero-mac');
+  const layers = Array.from(document.querySelectorAll('link[data-mac-layer]'), link => {
+    const image = new Image();
+    image.src = link.href;
+    return image;
+  });
+  layers.push(mac.querySelector('.scene-window img'));
+  Promise.allSettled(layers.map(image => image.decode())).then(() => mac.classList.add('is-ready'));
+
   // PairingHorizon from the iOS and mobile web clients, in iPhone 3× pixels.
   // Rasterize each glyph once, then draw only the visible preview at 24 fps.
   const glyphs = ' =+xX0S8#@';

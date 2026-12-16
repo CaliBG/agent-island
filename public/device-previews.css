@@ -3,9 +3,14 @@
   isolation: isolate;
   animation: mac-arrive 960ms cubic-bezier(.2,.8,.18,1) both;
 }
+/* Reveal the whole Mac in one pass. A blocked script must not hide it. */
+@media (scripting: enabled) {
+  .hero-mac:not(.is-ready) { animation: mac-pending 5s step-end; }
+}
+@keyframes mac-pending { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mac-arrive {
-  from { transform: translateY(6%) scale(.974); }
-  to { transform: none; }
+  from { opacity: 0; transform: translateY(6%) scale(.974); }
+  to { opacity: 1; transform: none; }
 }
 .hero-mac .device-macbook-pro::before {
   content: "";

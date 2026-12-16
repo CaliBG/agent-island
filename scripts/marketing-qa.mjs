@@ -22,7 +22,7 @@ try {
   assert.equal(await page.locator('.product-zoom,.brand-band-toggle,.converge-all').count(),0);
   const devices = page.locator('.device-composition');
   await devices.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('.device-composition.is-playing'));
+  await page.waitForFunction(() => document.querySelector('.device-composition.is-playing .hero-mac.is-ready'));
   await devices.evaluate(el => Promise.all(el.querySelector('.hero-mac').getAnimations().map(animation => animation.finished)));
   const positions = () => devices.locator('.hero-mac, .hero-phone').evaluateAll(elements =>
     elements.map(el => [el.getBoundingClientRect().x, el.getBoundingClientRect().y]));
