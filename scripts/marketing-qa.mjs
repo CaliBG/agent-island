@@ -20,6 +20,23 @@ try {
   }
   assert.equal(await page.locator('.product-card').count(),3);
   assert.equal(await page.locator('.product-zoom,.brand-band-toggle,.converge-all').count(),0);
+  const devices = page.locator('.device-composition');
+  await devices.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('.device-composition.is-playing'));
+  await devices.evaluate(el => Promise.all(el.querySelector('.hero-mac').getAnimations().map(animation => animation.finished)));
+  const positions = () => devices.locator('.hero-mac, .hero-phone').evaluateAll(elements =>
+    elements.map(el => [el.getBoundingClientRect().x, el.getBoundingClientRect().y]));
+  const resting = await positions();
+  await devices.hover({position:{x:24,y:48}});
+  await page.waitForTimeout(320);
+  assert.deepEqual(await positions(),resting,'Moving the pointer must not displace the devices');
+  await page.waitForFunction(() => {
+    const streams = document.querySelectorAll('.device-composition .runway-flow');
+    return streams.length === 2 && [...streams].every(el => {
+      const style = getComputedStyle(el,'::before');
+      return style.animationPlayState === 'running' && style.animationIterationCount === 'infinite';
+    });
+  });
   const stream=page.locator('#brand-stream');
   await stream.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>document.querySelector('#brand-stream').scrollLeft>4);
@@ -66,13 +83,16 @@ try {
   const card=workspaceCards.last();
   await card.scrollIntoViewIfNeeded();
   assert.equal(await card.evaluate(el=>getComputedStyle(el).position),'sticky');
-  await page.locator('.phone-zoom').click(); await page.locator('.image-dialog[open]').waitFor();await page.keyboard.press('Escape');
+  await page.locator('.phone-zoom').scrollIntoViewIfNeeded();
+  await page.locator('#mobile .pairing-wave.is-painted').waitFor();
+  await page.locator('.phone-zoom').click();
+  await page.locator('.image-dialog[open] .pairing-wave.is-painted').waitFor();
+  await page.keyboard.press('Escape');
   assert.equal(await page.locator(checkout ? `#download a[href="${checkout}"]` : '#download a[href$=".exe"]').count(),1);
   for(const width of [320,390,768,1024,1440]){
     await page.setViewportSize({width,height:844});
     await page.evaluate(() => {
       window.scrollTo({top: 0, behavior: 'instant'});
-      // Device sizing is updated by ResizeObserver after layout.
       return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
     });
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Overflow at '+width);
@@ -83,6 +103,9 @@ try {
     assert(inside,'Real capture fits the display at '+width);
   }
   await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('.hero-mac .runway-flow').waitFor({state:'hidden'});
+  await page.locator('.hero-phone .runway-flow').waitFor({state:'hidden'});
+  await page.locator('#mobile .pairing-wave').waitFor({state:'hidden'});
   await page.waitForFunction(() => [...document.querySelectorAll('.product-card')].every(card =>
     card.style.getPropertyValue('--workspace-progress') === '1' && getComputedStyle(card).position !== 'sticky'));
   await page.locator('[data-model="GPT"]').click();

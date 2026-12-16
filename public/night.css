@@ -14,7 +14,7 @@ html,body,.brand-band,.header,.convergence,.product-showcase,.download-section,.
 .hero-actions .secondary,.button-fallback.secondary,.interactive-hover-button{background:#20242c;color:#f4f7fc;border-color:#3e4655}.interactive-hover-button.hover-button-light{background:#225fff;color:white;border-color:#225fff}
 .menu-toggle{color:white}.has-navigation .nav.open{background:#171a20}
 .device-stage,.convergence-rig,.experience-monitor{aspect-ratio:830/503}
-.device.device-macbook-pro{background:none;width:740px;height:448.5px}
+.device.device-macbook-pro{background:none;width:100%;height:100%;transform:none}
 .device.device-macbook-pro .device-frame{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none}
 .device .device-header,.device .device-frame::after,.device .device-frame::before{display:none}
 .device .device-frame .device-screen,.convergence-display,.experience-screen{position:absolute;left:14%;top:2%;width:72%;height:77.4%;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#164685 url("./assets/macbook-pro-desktop.jpg?v=trapezoid") center/cover!important}
@@ -68,10 +68,6 @@ html,body,.brand-band,.header,.convergence,.product-showcase,.download-section,.
 .hero-copy{text-shadow:0 1px 5px #08090b}
 @media(max-width:740px){.hero-ascii{top:24%}}
 
-.phone-screen{position:relative;display:flex;flex-direction:column;background:#f2f2f7}
-.phone-screen::before{content:"";flex:none;height:6.1%;background:inherit}
-.phone-screen::after{content:"";position:absolute;top:1.45%;left:50%;transform:translateX(-50%);width:29%;aspect-ratio:3.5;border-radius:999px;background:#030303;pointer-events:none}
-.phone-screen img{display:block;width:100%;height:93.9%;object-fit:contain}
 .focus-story{padding-block:clamp(64px,9vw,150px);color:#f1f3f7}
 .focus-story p{max-width:37ch;margin:0 auto;font-size:clamp(25px,3.2vw,52px);font-weight:510;line-height:1.19;letter-spacing:-.037em}
 .focus-story p+p{margin-top:1.2em}

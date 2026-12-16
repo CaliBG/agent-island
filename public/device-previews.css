@@ -1,0 +1,137 @@
+/* Device positions are fixed once the Mac settles. Only the metal catches light. */
+.hero-mac {
+  isolation: isolate;
+  animation: mac-arrive 960ms cubic-bezier(.2,.8,.18,1) both;
+}
+@keyframes mac-arrive {
+  from { transform: translateY(6%) scale(.974); }
+  to { transform: none; }
+}
+.hero-mac .device-macbook-pro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 42%, #bedcff38 48%, #fff6 50%, transparent 56%)
+              100% 0 / 240% 100% no-repeat;
+  -webkit-mask: url("./assets/macbook-pro-space-gray.png") center / 100% 100% no-repeat;
+  mask: url("./assets/macbook-pro-space-gray.png") center / 100% 100% no-repeat;
+  animation: mac-reflection 8.4s ease-in-out infinite;
+}
+@keyframes mac-reflection {
+  0%, 56% { background-position: 100% 0; }
+  95%, 100% { background-position: 0% 0; }
+}
+
+/* Both iOS captures include the full system status bar. */
+.phone-device, .phone-screen { display: block; }
+.hero-phone { --phone-shadow: 0 16px 32px #152c6339; }
+.phone-screen {
+  position: relative;
+  background: #08090b;
+}
+.phone-screen img { display: block; width: 100%; height: 100%; }
+.phone-screen::after {
+  content: "";
+  position: absolute;
+  top: 1.25%;
+  left: 34.6%;
+  width: 30.8%;
+  height: 4.23%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 84% 50%, #141b30, #06080e 7%, #000 11%);
+  pointer-events: none;
+}
+
+/* Clip the moving light to the active ribbon in each capture. Multiplication
+   preserves the native text, including subpixel antialiasing at small sizes. */
+.scene-window, .hero-phone .phone-screen { isolation: isolate; }
+.hero-mac .scene-window { border-radius: .7cqw; }
+.runway-flow {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask: var(--ribbon) center / 100% 100% no-repeat;
+  mask: var(--ribbon) center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+.hero-mac .runway-flow {
+  /* 1120 × 740 desktop preview, running row 314,317 → 946,405. */
+  left: 28.036%; top: 42.838%; width: 56.429%; height: 11.892%;
+  --ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 632 88' preserveAspectRatio='none'%3E%3Cpath d='M0 44.8C55 44.8 70 0 130 0H626Q632 0 632 6V82Q632 88 626 88H130C70 88 55 81 0 81Z'/%3E%3C/svg%3E");
+}
+.hero-phone .runway-flow {
+  left: 15.92%; top: 42.30%; width: 66.67%; height: 10.07%;
+  --ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 850 88' preserveAspectRatio='none'%3E%3Cpath d='M0 44.8C110 44.8 140.4 0 260 0H838Q850 0 850 6V82Q850 88 838 88H260C140.4 88 110 80.9 0 80.9Z'/%3E%3C/svg%3E");
+}
+.runway-flow::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -100%;
+  background: linear-gradient(90deg, transparent 10%, #5aabff45 35%, #63abff7d 50%, #66acff45 65%, transparent 90%) 0 0 / 50% 100%;
+  animation: task-stream 2.8s linear infinite;
+}
+.hero-phone .runway-flow::before { animation-delay: -1.2s; }
+@keyframes task-stream { to { transform: translateX(50%); } }
+
+.task-spinner {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.task-spinner::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: inherit;
+  background: conic-gradient(#1d83ff1f, #006dff);
+  -webkit-mask: radial-gradient(closest-side, transparent 52%, black 58%, black 90%, transparent 96%);
+  mask: radial-gradient(closest-side, transparent 52%, black 58%, black 90%, transparent 96%);
+  animation: task-spin 950ms linear infinite;
+}
+.hero-mac .summary-spin { left: 24.91%; top: 28.78%; width: 1.64%; background: #f4f4f6; }
+.hero-mac .status-spin { left: 90%; top: 47.5%; width: 1.64%; background: #dcdce3; }
+.hero-phone .status-spin { left: 90.05%; top: 46.42%; width: 4.4%; background: #e2edff; }
+@keyframes task-spin { to { transform: rotate(1turn); } }
+
+/* The 402 × 874 pt pairing view shares one clock with its enlarged preview. */
+.pairing-wave {
+  position: absolute;
+  top: 24.79%;
+  left: 0;
+  width: 100%;
+  height: 18.765%;
+  display: block;
+  pointer-events: none;
+}
+.pairing-wave.is-painted {
+  background: radial-gradient(ellipse 75% 88% at center, #0b1122, #090c16 59%, #08090b 90%);
+}
+.image-dialog:not(.is-pairing) .pairing-wave { display: none; }
+.image-dialog.is-pairing {
+  width: min(100vw - 24px, 520px);
+  max-height: calc(100dvh - 24px);
+  background: #111317;
+}
+.image-dialog.is-pairing[open] { display: flex; flex-direction: column; }
+.is-pairing .image-dialog-bar { flex: none; }
+.is-pairing .image-dialog-bar button { color: #f2f4f8; background: #ffffff10; }
+.is-pairing .image-dialog-content { background: #111317; }
+.is-pairing .image-preview {
+  position: relative;
+  margin: auto;
+  width: min(100%, max(220px, (100dvh - 136px) * 402 / 874));
+  aspect-ratio: 402 / 874;
+}
+.is-pairing .image-preview img { display: block; width: 100%; border-radius: 6% / 3%; }
+.is-pairing.is-fullsize .image-preview { width: 1206px; }
+
+.device-composition:not(.is-playing) :is(.device-macbook-pro, .runway-flow, .task-spinner)::before {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mac .device-macbook-pro::before, .runway-flow, .task-spinner, .pairing-wave { display: none; }
+}

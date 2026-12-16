@@ -115,17 +115,14 @@ html { scroll-padding-top: 28px; }
 }
 .hero-mac {
   width: 94%;
-  transform: translate3d(var(--mac-x, 0px), var(--mac-y, 0px), 0) rotate(-3deg);
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
 }
 .hero-phone {
   position: absolute;
   width: 22%;
   right: 3%;
   bottom: 3%;
-  transform: translate3d(var(--phone-x, 0px), var(--phone-y, 0px), 0) rotate(8deg);
-  filter: drop-shadow(0 16px 16px #152c6339);
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+  transform: rotate(2deg);
+  z-index: 1;
 }
 
 /* Scroll progress reveals the actual expanded capture from the screen edge. */
@@ -231,11 +228,7 @@ h2 span { color: var(--accent); }
   background: none;
   border: 0;
   border-radius: 17% / 8%;
-  transform: rotate(7deg);
-  filter: drop-shadow(0 20px 21px #254b7940);
-  transition: transform .35s ease;
 }
-.phone-zoom:hover { transform: rotate(3deg) translateY(-6px); }
 
 .download-heading .download-wordmark {
   display: inline-block;

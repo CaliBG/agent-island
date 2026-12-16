@@ -75,19 +75,17 @@ $('.copy-button')?.addEventListener('click', async () => {
   catch {const range=document.createRange();range.selectNodeContents($('#sample-code'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);notify('已选中代码，请按 Ctrl / ⌘ + C 复制');}
 });
 
-// Keep the licensed device geometry intact at every viewport width.
-for(const stage of document.querySelectorAll('[data-device-stage]')){
- const fit=()=>stage.style.setProperty('--device-scale',String(stage.clientWidth/740));
- new ResizeObserver(fit).observe(stage);fit();
-}
 const imageDialog=document.querySelector('.image-dialog');
 let imageTrigger=null;
 function openImage(src,caption,trigger){
  if(!imageDialog)return;imageTrigger=trigger;
+ imageDialog.classList.toggle('is-pairing', trigger.classList.contains('phone-zoom'));
  document.querySelector('#full-image').src=src;
  document.querySelector('#full-image').alt=caption;
  document.querySelector('#image-caption').textContent=caption;
- imageDialog.classList.remove('is-fullsize');document.querySelector('#image-scale').setAttribute('aria-pressed','false');imageDialog.showModal();document.body.style.overflow='hidden';
+ imageDialog.classList.remove('is-fullsize');document.querySelector('#image-scale').setAttribute('aria-pressed','false');imageDialog.showModal();
+ imageDialog.querySelector('.image-dialog-content').scrollTo(0,0);
+ document.body.style.overflow='hidden';
  document.querySelector('#close-image').focus();
 }
 for(const trigger of document.querySelectorAll('[data-zoom]'))trigger.addEventListener('click',()=>openImage(trigger.dataset.zoom,trigger.dataset.caption,trigger));
@@ -98,27 +96,6 @@ imageDialog?.addEventListener('close',()=>{document.body.style.overflow='';image
 document.querySelector('#image-scale')?.addEventListener('click',event=>{const full=imageDialog.classList.toggle('is-fullsize');event.currentTarget.setAttribute('aria-pressed',String(full));});
 
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-
-// Give each device a small, independent travel so the two real screen images stay legible.
-const deviceComposition = $('.device-composition');
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-deviceComposition?.addEventListener('pointermove', event => {
-  if (!finePointer.matches || motionPreference.matches || event.pointerType === 'touch') return;
-  const rect = deviceComposition.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width - .5;
-  const y = (event.clientY - rect.top) / rect.height - .5;
-  deviceComposition.style.setProperty('--mac-x', `${x * 18}px`);
-  deviceComposition.style.setProperty('--mac-y', `${y * 12}px`);
-  deviceComposition.style.setProperty('--phone-x', `${x * -25}px`);
-  deviceComposition.style.setProperty('--phone-y', `${y * -18}px`);
-});
-function resetDevicePosition() {
-  for (const name of ['--mac-x', '--mac-y', '--phone-x', '--phone-y']) {
-    deviceComposition?.style.removeProperty(name);
-  }
-}
-deviceComposition?.addEventListener('pointerleave', resetDevicePosition);
-motionPreference.addEventListener('change', resetDevicePosition);
 
 // Match the desktop spring. The content stays at its final scale behind a moving mask.
 for (const island of document.querySelectorAll('.native-island')) {
