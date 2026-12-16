@@ -74,7 +74,9 @@ export async function writeStorePages(directory, checkout) {
   <meta name="theme-color" content="#08090b">
   <title>${page.title} — AISLAND</title>
   <link rel="canonical" href="https://aisland.caliyang.cn/${page.path}/">
-  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=ink1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/icon.svg?v=ink1">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=ink1">
   <link rel="stylesheet" href="../marketing.css">
   <link rel="stylesheet" href="../docs.css">
   <link rel="stylesheet" href="../night.css">

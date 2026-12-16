@@ -21,7 +21,7 @@ npm run build
 npm run check
 node --input-type=module <<'NODE'
 import { readFileSync, writeFileSync } from 'node:fs';
-for (const file of ['dist/index.html', 'dist/docs/index.html', 'dist/robots.txt', 'dist/sitemap.xml']) {
+for (const file of ['dist/index.html', 'dist/404.html', 'dist/docs/index.html', 'dist/robots.txt', 'dist/sitemap.xml']) {
   const text = readFileSync(file, 'utf8');
   writeFileSync(file, text.replaceAll('https://calibg.github.io/agent-island/', 'https://aisland.caliyang.cn/'));
 }

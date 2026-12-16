@@ -1,16 +1,18 @@
-const CACHE='aisland-mobile-v21';
+const CACHE='aisland-mobile-v22';
+const LAUNCH_ICONS = ['./icon.svg?v=22','./icon-192.png?v=22','./icon-512.png?v=22'];
+const ICON_URLS = new Set(LAUNCH_ICONS.map(path=>new URL(path,self.registration.scope).href));
 // The first page load happens before the worker controls the page.
 // The web build fills this list with the exact JS and CSS filenames.
-const BUILD_ASSETS = ["./assets/index-BkWOpaMF.css","./assets/index-D1xBLeGf.js","./assets/jsQR-D_z6JZcX.js","./assets/web-DHZaGnWa.js","./assets/web-EyasNXpK.js"];
+const BUILD_ASSETS = ["./assets/index-BNq3C-yc.js","./assets/index-BkWOpaMF.css","./assets/jsQR-DWnEJoVE.js","./assets/web-Dwyh5_BU.js","./assets/web-zQzP5oi7.js"];
 const EXAMPLE_ICONS = ['./agents/codex.png','./agents/dark/codex.png','./agents/workbuddy.png'];
 
 // CSS mask requests for the wordmark can carry a different Origin than precaching.
-const STATIC_URLS = new Set([...BUILD_ASSETS,...EXAMPLE_ICONS,'./wordmark.svg'].map(path=>new URL(path,self.registration.scope).href));
+const STATIC_URLS = new Set([...BUILD_ASSETS,...LAUNCH_ICONS,...EXAMPLE_ICONS,'./wordmark.svg'].map(path=>new URL(path,self.registration.scope).href));
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
-    await cache.addAll(['./','./icon.svg','./wordmark.svg','./manifest.webmanifest',...BUILD_ASSETS]);
+    await cache.addAll(['./','./icon.svg','./wordmark.svg','./manifest.webmanifest',...LAUNCH_ICONS,...BUILD_ASSETS]);
     // A missing optional logo must not prevent a working shell from installing.
     await Promise.allSettled(EXAMPLE_ICONS.map(icon=>cache.add(icon)));
     await self.skipWaiting();
@@ -27,7 +29,7 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   const url=new URL(request.url);
   if(request.method!=='GET'||url.origin!==location.origin||
-     !url.href.startsWith(self.registration.scope)||request.headers.has('Authorization')||url.search)return;
+     !url.href.startsWith(self.registration.scope)||request.headers.has('Authorization')||(url.search&&!ICON_URLS.has(url.href)))return;
   event.respondWith((async()=>{
     try{
       const response=await fetch(request);

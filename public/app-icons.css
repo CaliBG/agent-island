@@ -1,0 +1,52 @@
+/* Keep the product captures intact. Place the current app marks in the same
+   coordinate systems, so they move with each screen and its reveal mask. */
+.convergence-window { overflow: hidden; }
+.convergence-window img { display: block; width: 100%; height: auto; }
+
+:is(.desktop-scene, .convergence-display, .experience-screen, .wsi-display)::before,
+:is(.scene-window, .convergence-window, .island-mask, .wsi-compact, .wsi-brand-wing)::after,
+.native-trigger::before, workspace-desktop::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("./assets/icon-compact.svg?v=ink1") center / contain no-repeat;
+}
+
+/* Dock centre at (1704, 1894) on the 3024 × 1964 desktop wallpaper. */
+:is(.desktop-scene, .convergence-display, .experience-screen, .wsi-display)::before {
+  left: 56.35%;
+  top: 96.44%;
+  width: 3.08%;
+  background-image: url("./assets/icon.svg?v=ink1");
+}
+
+/* Open island control in the 1120 × 740 light and dark windows. */
+:is(.scene-window, .convergence-window)::after, workspace-desktop::before {
+  left: 2.95%;
+  top: 91.35%;
+  width: 1.82%;
+  z-index: 1;
+}
+@media (max-width: 700px) {
+  /* This detail crop omits the sidebar. */
+  workspace-desktop::before { display: none; }
+}
+
+/* Maintain the native round silhouette across collapsed and expanded shots. */
+.native-trigger::before, .wsi-compact::after {
+  left: 7.11%;
+  top: 51.5%;
+  width: 8.94%;
+}
+.island-mask::after {
+  left: 3.795%;
+  top: 4.02%;
+  width: 4.91%;
+}
+.wsi-brand-wing::after {
+  left: 3.795cqw;
+  top: 50%;
+  width: 4.91cqw;
+}
