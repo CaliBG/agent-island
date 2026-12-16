@@ -35,7 +35,7 @@ export async function buildStorefront(directory, checkout, storeId = '') {
         </article>
         <article class="access-panel">
           <h3>Already purchased?</h3>
-          <p>Sign in with your purchase email for Mac and Windows 0.3.113 or Android 0.2.19. Your update is included.</p>
+          <p>Sign in with your purchase email for Mac and Windows 0.3.113 or Android 0.2.20. Your update is included.</p>
           <div class="access-actions">
             <span data-hover-button><a class="button-fallback secondary" href="${ordersUrl}">Open my Creem order</a></span>
           </div>
@@ -47,7 +47,7 @@ export async function buildStorefront(directory, checkout, storeId = '') {
     macInstall: `Sign in to <a href="${ordersUrl}">your Creem orders</a> with your checkout email. Download the Apple silicon Mac installer (0.3.113), open it and move AISLAND to Applications.`,
     windowsInstall: `From <a href="${ordersUrl}">your Creem order</a>, download the Windows x64 installer (0.3.113) and follow the prompts.`,
     verify: 'The Mac installer is Developer ID signed and notarized by Apple. The Windows x64 installer is unsigned and may trigger a SmartScreen warning. On first launch, connect to the internet and activate with your purchase email and the code sent to it. After activation, you can use AISLAND offline on this computer. A fresh installation can be activated again using the same purchase.',
-    androidInstall: `Download the Android 0.2.19 APK from <a href="${ordersUrl}">your Creem order</a> using your purchase email.`,
+    androidInstall: `Download the Android 0.2.20 APK from <a href="${ordersUrl}">your Creem order</a> using your purchase email.`,
     docsFooter: `AISLAND · <a href="../">Back to website</a> · <a href="../pricing/#contact">Contact support</a> · <a href="${ordersUrl}">My downloads</a>`,
   };
   if (installer && checkout) {
