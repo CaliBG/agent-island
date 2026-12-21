@@ -6,27 +6,38 @@ const submitted = 'f33aada5508fe94cca44bbbd7255a3666cff35f8b253193526f79b350edfe
 const appId = 6837668505;
 const version = '0.2.23';
 
+// Read the visible first release on the public product page. Older entries,
+// draft notes and embedded JavaScript are not evidence of availability.
+function listing(html) {
+  if (!/<title[^>]*>[^<]*AISLAND: Agent Island App - App Store<\/title>/i.test(html)) return null;
+  const history = /<h[12]\b[^>]*>\s*Version History\s*<\/h[12]>/i.exec(html);
+  if (!history) return null;
+  const start = history.index + history[0].length;
+  const first = html.slice(start, start + 24000).match(/<ul\b[^>]*>\s*<li\b[^>]*>([\s\S]*?)<\/li>/i);
+  const row = first?.[1].match(/<span\b[^>]*>\s*(\d+\.\d+\.\d+)\s*<\/span>\s*<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})(?:T[^"]*)?"/i);
+  if (!row) return null;
+  const published = Date.parse(row[2] + 'T00:00:00Z');
+  if (!Number.isFinite(published) || published > Date.now()) return null;
+  return row[1] === version ? new Date(published).toISOString() : '';
+}
+
 async function releaseDate(request, cache, lookup, waitUntil) {
   const key = new URL('/.app-store/' + appId + '/' + version, request.url).href;
   const hit = await cache.match(key).catch(() => undefined);
   if (hit) return hit.text();
 
-  // Only send a public app ID and storefront to Apple, never the caller's
-  // request, address, account information or app credentials.
-  const bucket = Math.floor(Date.now() / 600000);
-  const url = 'https://itunes.apple.com/lookup?id=' + appId + '&country=us&_=' + bucket;
+  const url = 'https://apps.apple.com/us/app/aisland-agent-island/id' + appId;
   const ctl = new AbortController();
-  const timeout = setTimeout(() => ctl.abort(), 2400);
+  const timeout = setTimeout(() => ctl.abort(), 3000);
   try {
-    const response = await lookup(url, {signal:ctl.signal, redirect:'manual'});
-    if (!response.ok) return null;
-    const data = await response.json();
-    if (data.resultCount !== 1 || data.results?.length !== 1) return null;
-    const app = data.results[0];
-    if (app.trackId !== appId || app.bundleId !== 'app.agentisland.mobile') return null;
-    const released = Date.parse(app.currentVersionReleaseDate);
-    const date = app.version === version && released > 0 && released <= Date.now()
-      ? new Date(released).toISOString() : '';
+    // Fixed official URL and headers only. Never forward the visitor's request.
+    const response = await lookup(url, {
+      headers:{'User-Agent':'AISLAND/1.0 (+https://aisland.caliyang.cn/)','Accept':'text/html'},
+      signal:ctl.signal, redirect:'manual',
+    });
+    if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return null;
+    const date = listing(await response.text());
+    if (date === null) return null;
     // Cache Apple's public answer only. The order files always come from
     // the active deployment, even when an earlier response was cached.
     const ttl = date ? 86400 : 600;

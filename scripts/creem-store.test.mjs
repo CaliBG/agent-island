@@ -92,8 +92,16 @@ test('published Store ID routes Windows installations to Microsoft without chang
 });
 const iosPrevious = 'a'.repeat(64) + '  AISLAND-Mobile-0.2.21-iphone.ipa';
 const order = 'b'.repeat(64) + '  Agent-Island-0.3.115-win-x64.exe';
-const published = {trackId:6837668505, bundleId:'app.agentisland.mobile', version:'0.2.23', currentVersionReleaseDate:'2026-01-01T01:23:45Z'};
-const apple = item => Response.json({resultCount:1, results:[item]});
+const published = {name:'AISLAND: Agent Island', version:'0.2.23', date:'2026-01-01'};
+function apple({name,version,date}) {
+  return new Response(`<title>‎${name} App - App Store</title>
+    <h1 data-testid="content-modal-title">Version History</h1>
+    <div><ul><li><div><p>Update</p><div class="metadata">
+      <span class="label">${version}</span> <time datetime="${date}" class="date">1d ago</time>
+    </div></div></li>
+    <li><span>0.2.23</span><time datetime="2026-01-01">2d ago</time></li></ul></div>`,
+    {headers:{'Content-Type':'text/html; charset=utf-8'}});
+}
 
 function fixture() {
   const entries = new Map();
@@ -118,8 +126,8 @@ test('pending, failed and unrelated Apple lookups keep the existing releases', a
   for (const lookup of [
     () => { throw new Error('offline'); }, () => new Response('invalid'), () => new Response(null, {status:429}),
     () => Response.json({resultCount:0, results:[]}),
-    ...[{version:'0.2.21'}, {version:'9.9.9'}, {bundleId:'other'}, {trackId:42},
-        {currentVersionReleaseDate:'invalid'}, {currentVersionReleaseDate:'2099-01-01T00:00:00Z'}]
+    ...[{version:'0.2.21'}, {version:'9.9.9'}, {name:'Other App'}, {version:'0.2.23 beta'},
+        {date:'invalid'}, {date:'2099-01-01'}]
       .map(change => () => apple({...published, ...change})),
   ]) {
     assert.equal(await fixture()(lookup), order + '\n' + iosPrevious);
@@ -131,13 +139,13 @@ test('only a verified App Store listing changes iOS and the other files stay cur
   let calls = 0;
   const result = await request((url, options) => {
     calls++;
-    assert.match(url, /^https:\/\/itunes\.apple\.com\/lookup\?id=6837668505&country=us&_=\d+$/);
-    assert.deepEqual(Object.keys(options).sort(), ['redirect','signal']);
+    assert.equal(url,'https://apps.apple.com/us/app/aisland-agent-island/id6837668505');
+    assert.deepEqual(Object.keys(options.headers).sort(), ['Accept','User-Agent']);
     assert.equal(options.redirect, 'manual');
     return apple(published);
   });
   assert.equal(calls, 1);
-  assert.ok(result.startsWith(order + '\n# App Store release 2026-01-01T01:23:45.000Z\n'));
+  assert.ok(result.startsWith(order + '\n# App Store release 2026-01-01T00:00:00.000Z\n'));
   assert.match(result, /[a-f0-9]{64}  AISLAND-Mobile-0\.2\.23-iphone\.ipa$/);
   assert.ok(!result.includes(iosPrevious));
   const nextOrder = order.replace('115', '116');
