@@ -1,9 +1,9 @@
-const CACHE='aisland-mobile-v22';
+const CACHE='aisland-mobile-v27';
 const LAUNCH_ICONS = ['./icon.svg?v=22','./icon-192.png?v=22','./icon-512.png?v=22'];
 const ICON_URLS = new Set(LAUNCH_ICONS.map(path=>new URL(path,self.registration.scope).href));
 // The first page load happens before the worker controls the page.
-// The web build fills this list with the exact JS and CSS filenames.
-const BUILD_ASSETS = ["./assets/index-BNq3C-yc.js","./assets/index-BkWOpaMF.css","./assets/jsQR-DWnEJoVE.js","./assets/web-Dwyh5_BU.js","./assets/web-zQzP5oi7.js"];
+// The web build fills this list with the exact JS, CSS and loader filenames.
+const BUILD_ASSETS = ["./assets/aisland-diagonal-B_-eVoMx.png","./assets/index-CN755_rJ.js","./assets/index-DxQYEaoQ.css","./assets/jsQR-DksU95be.js","./assets/web-C9nywiY1.js","./assets/web-Wi3ZNB6H.js"];
 const EXAMPLE_ICONS = ['./agents/codex.png','./agents/dark/codex.png','./agents/workbuddy.png'];
 
 // CSS mask requests for the wordmark can carry a different Origin than precaching.
