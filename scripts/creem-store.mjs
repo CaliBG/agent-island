@@ -35,7 +35,7 @@ export async function buildStorefront(directory, checkout, storeId = '') {
         </article>
         <article class="access-panel">
           <h3>Already purchased?</h3>
-          <p>Sign in with your purchase email for Mac and Windows 0.3.114 or Android 0.2.21. Your update is included.</p>
+          <p>Sign in with your purchase email for Mac and Windows 0.3.115 or Android 0.2.23. Your update is included.</p>
           <div class="access-actions">
             <span data-hover-button><a class="button-fallback secondary" href="${ordersUrl}">Open my Creem order</a></span>
           </div>
@@ -44,10 +44,13 @@ export async function buildStorefront(directory, checkout, storeId = '') {
           <a href="./docs/#install">Installation guide</a><a href="https://apps.apple.com/us/app/aisland-agent-island/id6837668505">iPhone &amp; iPad</a><a href="./mobile/">Mobile web &amp; HarmonyOS</a><a href="./pricing/">Pricing &amp; support</a>
         </nav>`,
     docsIntro: `After <a href="${checkout}">purchasing lifetime access</a>, open the order in your Creem receipt email and download the file for your platform.`,
-    macInstall: `Sign in to <a href="${ordersUrl}">your Creem orders</a> with your checkout email. Download the Apple silicon Mac installer (0.3.114), open it and move AISLAND to Applications.`,
-    windowsInstall: `From <a href="${ordersUrl}">your Creem order</a>, download the Windows x64 installer (0.3.114) and follow the prompts.`,
+    macInstall: `Sign in to <a href="${ordersUrl}">your Creem orders</a> with your checkout email. Download the Apple silicon Mac installer (0.3.115), open it and move AISLAND to Applications.`,
+    windowsInstall: `From <a href="${ordersUrl}">your Creem order</a>, download the Windows x64 installer (0.3.115) and follow the prompts.`,
     verify: 'The Mac installer is Developer ID signed and notarized by Apple. The Windows x64 installer is unsigned and may trigger a SmartScreen warning. On first launch, connect to the internet and activate with your purchase email and the code sent to it. After activation, you can use AISLAND offline on this computer. A fresh installation can be activated again using the same purchase.',
-    androidInstall: `Download the Android 0.2.21 APK from <a href="${ordersUrl}">your Creem order</a> using your purchase email.`,
+    androidInstall: `Download the Android 0.2.23 APK from <a href="${ordersUrl}">your Creem order</a> using your purchase email.`,
+    updateHelp: `<h3 id="updates">Update an existing installation</h3>
+<p>In AISLAND 0.3.115 or later, open <strong>Settings → General → Check for updates</strong>. Earlier versions may prompt you on launch. On Mac, accept the in-app update. ${installer ? 'On Windows, check for updates in Microsoft Store.' : 'On Windows, choose <strong>Download update</strong> to open your order.'}</p>
+<p><a href="${ordersUrl}">Sign in to your original Creem order</a> with your purchase email for the latest Mac, Windows or Android installer. Your lifetime purchase includes updates. On iPhone and iPad, use the <a href="https://apps.apple.com/app/id6837668505">App Store</a>. On HarmonyOS, reopen <a href="../mobile/">AISLAND mobile web</a>.</p>`,
     docsFooter: `AISLAND · <a href="../">Back to website</a> · <a href="../pricing/#contact">Contact support</a> · <a href="${ordersUrl}">My downloads</a>`,
   };
   if (installer && checkout) {
